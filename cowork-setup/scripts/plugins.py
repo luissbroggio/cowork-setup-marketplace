@@ -3,7 +3,9 @@
 do escritório (identidade/) a partir dos modelos de knowledge/modelos/, e a Corte usa o checklist R1-R4 genérico.
 Fontes (unidas; a que não existir é ignorada em silêncio):
   1. --sessao "<lista>"  os plugins cujas skills o Claude VÊ nesta sessão (vale no app Code e no Cowork; é a fonte mais confiável)
-  2. o registro do Claude nesta máquina (~/.claude/plugins: installed_plugins.json, synced/*/manifest.json, enabledPlugins)
+  2. o registro do Claude nesta máquina (~/.claude/plugins: installed_plugins.json, synced/*/manifest.json, enabledPlugins),
+     o do app Claude desktop (aba Code e Cowork: <dados do app>/plugin-list/*/*/plugins.json e local-agent-mode-sessions/*/*/rpm/manifest.json;
+     Mac ~/Library/Application Support/Claude · Windows %APPDATA%/Claude · Linux ~/.config/Claude)
      e o do Codex ($CODEX_HOME ou ~/.codex: plugins/cache/<marketplace>/<plugin>/<versão>/ + [plugins."<plugin>@<marketplace>"] no config.toml)
   3. as pastas-motor que os wizards /start-* criaram na raiz da bancada
 Cada plugin é reconhecido pelo catálogo (espec/plugins.json: área, skill-mestre, Corte, motor). Plugin fora do catálogo também é
@@ -55,6 +57,45 @@ def registro_codex() -> dict:
         return {}
     return out
 
+def app_dirs() -> list[Path]:
+    """Pastas de dados do app Claude (desktop) onde ele guarda os plugins instalados pela tela de plugins.
+    COWORK_CLAUDE_APP_DIR força uma pasta (testes). Mac: ~/Library/Application Support/Claude · Windows: %APPDATA%/Claude · Linux: ~/.config/Claude."""
+    if os.environ.get("COWORK_CLAUDE_APP_DIR"): return [Path(os.environ["COWORK_CLAUDE_APP_DIR"]).expanduser()]
+    cand = [Path.home() / "Library" / "Application Support" / "Claude", Path.home() / ".config" / "Claude"]
+    if os.environ.get("APPDATA"): cand.insert(0, Path(os.environ["APPDATA"]) / "Claude")
+    return [c for c in cand if c.is_dir()]
+
+def registro_app() -> dict:
+    """{nome: {versao, installPath, habilitado}} a partir do app Claude (desktop):
+    plugin-list/<conta>/<org>/plugins.json (nome, enabled, installPath) e, para o que não estiver lá, local-agent-mode-sessions/<conta>/<org>/rpm/manifest.json.
+    O nome que vale é o do .claude-plugin/plugin.json da pasta instalada (no app, plugin do diretório às vezes aparece com um id no lugar do nome)."""
+    out = {}
+    def nome_real(inst, nome_lista):
+        pj = ler_json(Path(inst) / ".claude-plugin" / "plugin.json", {}) if inst else {}
+        return (pj or {}).get("name") or nome_lista, (pj or {}).get("version")
+    for base in app_dirs():
+        try:
+            for lst in base.glob("plugin-list/*/*/plugins.json"):
+                for it in (ler_json(lst, {}) or {}).get("plugins", []):
+                    inst = it.get("installPath")
+                    if inst and not Path(inst).exists(): inst = None
+                    nome, ver = nome_real(inst, it.get("name") or str(it.get("id", "")).split("@")[0])
+                    if not nome: continue
+                    e = out.setdefault(nome, {"habilitado": False})
+                    e["habilitado"] = e["habilitado"] or bool(it.get("enabled", True))
+                    if inst: e.setdefault("installPath", inst)
+                    if ver: e.setdefault("versao", ver)
+            for mf in base.glob("local-agent-mode-sessions/*/*/rpm/manifest.json"):
+                for it in (ler_json(mf, {}) or {}).get("plugins", []):
+                    inst = mf.parent / str(it.get("id", ""))
+                    inst = str(inst) if it.get("id") and inst.is_dir() else None
+                    nome, ver = nome_real(inst, it.get("name"))
+                    if not nome or nome in out: continue
+                    out[nome] = {"habilitado": True, **({"installPath": inst} if inst else {}), **({"versao": ver} if ver else {})}
+        except Exception:
+            continue
+    return out
+
 def registro() -> dict:
     """{nome: {fontes:[…], versao, installPath?, habilitado, runtimes}} a partir do registro local do Claude e do Codex (o que for acessível).
     Habilitado em qualquer um dos dois = habilitado (a bancada é a mesma; o plugin precisa estar instalado no programa aberto)."""
@@ -85,6 +126,9 @@ def registro() -> dict:
             elif nome in out: out[nome]["habilitado"] = False
     except Exception:
         out = {}
+    for n, c in registro_app().items():   # app Claude (desktop): a aba Code e o Cowork instalam por aqui, não em ~/.claude
+        if not c.get("habilitado"): continue   # desligado no app: não acopla (se o ~/.claude o tiver ligado, vale o de lá)
+        add(n, "registro", versao=c.get("versao"), installPath=c.get("installPath"))
     for e in out.values(): e.setdefault("habilitado", True); e["runtimes"] = ["claude"]
     for n, c in registro_codex().items():
         e = out.get(n)
