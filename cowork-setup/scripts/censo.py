@@ -121,7 +121,9 @@ def main():
         if f.name in IGNORAR or f.name.startswith("."): continue
         item = {"nome": f.name, "tipo": "arquivo" if f.is_file() else "pasta"}
         if f.is_file():
-            if norm(f.name) in ra:
+            if out["versao_instalada"] and f.name in esp["raiz"]["arquivos"]:   # pasta já organizada: CLAUDE.md/AGENTS.md/TASKS.md são do plugin
+                item["classe"] = "novo-formato"
+            elif norm(f.name) in ra:
                 item["classe"] = "legado-arquivo"; out["identidade_legado"][f.name] = True
             elif f.name in esp["raiz"]["arquivos"]:
                 item["classe"] = "novo-formato"

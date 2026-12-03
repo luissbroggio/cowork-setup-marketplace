@@ -64,7 +64,7 @@
    ],
    "motor": "bancario",
    "skill_mestre": "bancario-master",
-   "corte": "auditoria-juris-pre-envio",
+   "corte": "protocolo-p4-bancario",
    "wizard": "start-bancario",
    "env": "detectar",
    "marcadores": [
