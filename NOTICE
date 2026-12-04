@@ -1,0 +1,18 @@
+cowork-setup — créditos e fontes
+
+Legislação embarcada (vendor/legislacao/)
+- Textos compilados a partir do repositório público ctresb/leis (https://github.com/ctresb/leis), conferidos
+  contra a fonte oficial e recompilados por ela quando havia defasagem.
+- Fonte oficial das normas federais: Portal da Legislação do Planalto (https://www.planalto.gov.br/legislacao).
+- Fonte oficial da Lei estadual nº 10.705/2000 (SP): Assembleia Legislativa do Estado de São Paulo (https://www.al.sp.gov.br).
+- Textos de leis, decretos e demais atos oficiais não são objeto de proteção autoral (Lei nº 9.610/1998, art. 8º, IV).
+- Cada arquivo traz no cabeçalho a origem, a data da conferência e o link da fonte oficial, e é marcado "citavel: false":
+  o retrato tem data, a lei muda. Antes de citar, confira o artigo na fonte oficial.
+
+Súmulas e precedentes embarcados (vendor/sumulas/)
+- Compilados dos portais oficiais dos tribunais (STF, STJ, TST e os demais indicados em cada arquivo).
+  Confirme a vigência no portal do tribunal antes de citar.
+
+O que a conferência de citações garante
+- O script de conferência verifica se o artigo, a súmula ou o tema citado EXISTE na base embarcada. Ele não confere o teor,
+  a vigência na data do fato nem a pertinência ao caso. Isso continua sendo do advogado.

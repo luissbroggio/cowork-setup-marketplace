@@ -75,7 +75,12 @@ def main() -> int:
     Lg = K / "legislacao"; lf = arquivos_de(Lg); por = defaultdict(list)
     for f in lf:
         r = f.relative_to(Lg).parts; por[r[0] if len(r) > 1 else "(solto)"].append(f)
-    LL = [f"# knowledge/legislacao/ — índice · {hoje()}", "", "Cada arquivo diz de onde veio e em que data foi conferido. `nao-vigente/` = revogada (só para fato gerador antigo).", "",
+    emb = ler_json(VENDOR / "legislacao" / "catalogo.json", {}) or {}
+    LL = [f"# knowledge/legislacao/ — índice · {hoje()}", "", "Cada arquivo diz de onde veio e em que data foi conferido. `nao-vigente/` = revogada (só para fato gerador antigo).", ""]
+    if emb.get("normas"):
+        LL += [f"**Embarcadas no plugin (nada copiado aqui):** {len(emb['normas'])} normas — Constituição, códigos e leis federais mais usadas, retrato de {emb.get('retrato', '?')}. "
+               "`legislacao.py normas` lista · `legislacao.py artigo <norma> <número>` · `legislacao.py buscar <termos>`. Conferir no Planalto antes de citar.", ""]
+    LL += ["Abaixo, o que o escritório guardou nesta pasta:", "",
           "| Tema | Arquivos | Não vigentes |", "|---|---:|---:|"]
     LL += [f"| `{t}` | {len(fs)} | {sum(1 for f in fs if 'nao-vigente' in f.parts)} |" for t, fs in sorted(por.items())]
     for t, fs in sorted(por.items()):

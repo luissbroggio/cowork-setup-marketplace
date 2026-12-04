@@ -60,6 +60,8 @@ def esqueleto(root: Path) -> list[str]:
         s.write_text("# Súmulas e precedentes qualificados\n\nO repertório (STF · STJ · TST · TJSP · TRT-15 · CJF · FONAJE) vem **embarcado no plugin** e é lido sob demanda: "
                      "`/jurisprudencia sumulas` ou `python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/sumulas.py\" buscar <termos>`. Nível 1 — conferir a vigência na fonte oficial antes de citar.\n",
                      encoding="utf-8"); feitos.append("knowledge/jurisprudencia/sumulas/README.md")
+    import legislacao   # README de legislacao/: troca só o texto de fábrica da versão anterior; o que o advogado editou não é tocado
+    if legislacao.atualizar_readme(root) == "fabrica-antiga": feitos.append("knowledge/legislacao/README.md (aponta a legislação embarcada no plugin)")
     return feitos
 
 # ---------- texto ----------

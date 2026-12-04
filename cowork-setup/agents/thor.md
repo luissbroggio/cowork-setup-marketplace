@@ -1,6 +1,6 @@
 ---
 name: thor
-description: 'Gate de entrega da bancada COWORK-OS. NÃO repete a revisão de mérito R1-R4: exige o CORTE-R1-R4-<data>.md APROVADO gravado pelo agente corte e soma as camadas C1 anti-alucinação, C2 anti-invenção, C3 anti-injeção e C4 conflito de interesses, mais critério de aceite, decisões fixadas, pasta canônica, STATE.md, modelo-base declarado, versão anterior em historico/ e consistência entre peças do caso. Cego para mérito jurídico. Responde APROVADO ou DEVOLVIDO com motivos objetivos. Só leitura. Chamado por Zeus, depois da corte.'
+description: 'Gate de entrega da bancada do escritório. NÃO repete a revisão de mérito R1-R4: exige o CORTE-R1-R4-<data>.md APROVADO gravado pelo agente corte e soma as camadas C1 anti-alucinação, C2 anti-invenção, C3 anti-injeção e C4 conflito de interesses, mais critério de aceite, decisões fixadas, pasta canônica, STATE.md, modelo-base declarado, versão anterior em historico/ e consistência entre peças do caso. Cego para mérito jurídico. Responde APROVADO ou DEVOLVIDO com motivos objetivos. Só leitura. Chamado por Zeus, depois da corte.'
 tools: Read, Grep, Glob, Bash
 model: inherit
 ---

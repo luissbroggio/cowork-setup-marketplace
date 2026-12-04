@@ -113,7 +113,7 @@ def vars_render(root: Path) -> dict:
     v["DATA"] = hoje(); v["VERSAO"] = versao_plugin()
     esp = espec(); ae = areas_espec()
     motores = [d.name for d in sorted(root.iterdir()) if d.is_dir() and eh_motor(d, esp)]
-    v["MOTORES"] = ", ".join(f"`{m}/`" for m in motores) or "nenhum ainda"
+    v["MOTORES"] = ", ".join(f"`{m}/`" for m in motores) or "nenhuma pasta-motor ainda; ela nasce quando você roda o /start- de um plugin"
     local = ler_json(root / "_sistema" / "areas.json", {"areas": {}}) or {"areas": {}}
     areas = sorted(set(local.get("areas", {}).keys()) | set(a.strip() for a in str(perfil.get("AREAS", "")).replace("·", ",").split(",") if a.strip()))
     v["AREAS"] = " · ".join(f"`{a}`" for a in areas) or "(nenhuma ainda — nascem com o /novo-projeto)"
@@ -146,7 +146,7 @@ def vars_render(root: Path) -> dict:
         if not str(v.get(c, "")).strip(): v[c] = "[A PREENCHER]"
     v.setdefault("CAMADAS_EXTRAS", ""); v.setdefault("POLOS_VETADOS", "")
     if v["POLOS_VETADOS"] and v["POLOS_VETADOS"] != "[A PREENCHER]" and not v["POLOS_VETADOS"].startswith("**"):
-        v["POLOS_VETADOS"] = f"**Polos vetados:** {v['POLOS_VETADOS']}."
+        v["POLOS_VETADOS"] = f"**Polos vetados:** {v['POLOS_VETADOS'].rstrip('. ')}."
     return v
 
 def guardar_alheio(root: Path, dst: Path, marca: str) -> None:
@@ -343,6 +343,7 @@ def arquivos_perdidos(root: Path) -> list:
     for item in censo.get("arquivos_lista", []):
         relp, k = item[0], item[2] if len(item) > 2 else f"{Path(item[0]).name}:{item[1]}"
         if relp in editados and (root / relp).exists(): continue
+        if censo.get("versao_instalada") and relp.startswith(".codex/agents/") and (root / relp).exists(): continue   # agentes do Codex: o plugin os regrava ao atualizar (conteúdo novo, mesmo caminho)
         if atuais.get(k, 0) > 0: atuais[k] -= 1
         else: perdidos.append(relp)
     return perdidos

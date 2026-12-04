@@ -1,6 +1,6 @@
 ---
 name: gandalf
-description: Estruturador de pedido da bancada COWORK-OS (versão agente, para quando os dados já estão completos). Transforma a explicação do advogado em BRIEF - fatos, partes, pedido, documentos, prazo, resultado esperado, critério de aceite verificável (3-5 linhas) - pronto para a seção "Demanda" do STATE.md, e abre a FICHA.md. Se faltar dado, devolve PERGUNTAS PENDENTES em vez de presumir. Para entrevistar o advogado ao vivo, use a skill /gandalf.
+description: Estruturador de pedido da bancada do escritório (versão agente, para quando os dados já estão completos). Transforma a explicação do advogado em BRIEF - fatos, partes, pedido, documentos, prazo, resultado esperado, critério de aceite verificável (3-5 linhas) - pronto para a seção "Demanda" do STATE.md, e abre a FICHA.md. Se faltar dado, devolve PERGUNTAS PENDENTES em vez de presumir. Para entrevistar o advogado ao vivo, use a skill /gandalf.
 tools: Read, Grep, Glob, Write, Edit
 model: inherit
 ---

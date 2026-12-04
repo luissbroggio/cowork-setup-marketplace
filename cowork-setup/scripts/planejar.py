@@ -6,6 +6,7 @@ Uso:
   python3 planejar.py --aprovar                  marca aprovado (exige todas as perguntas respondidas)
   python3 planejar.py --aprovar --resto-legado   perguntas sem resposta vão para _legado/triagem/
 Perguntas têm id estável (derivado do caminho) — sobrevivem à regeneração."""
+from __future__ import annotations   # Python 3.9 (macOS): `dict | None` nas anotações
 import argparse, json, re, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))

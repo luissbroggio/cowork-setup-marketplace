@@ -1,13 +1,13 @@
 ---
 name: cowork-setup
-description: Organiza a pasta COWORK-OS no método Code-OS: cliente-primeiro, STATE.md e FICHA por caso, modelos por área em knowledge/modelos/, bases de citação com nível, cadeia Zeus→Gandalf→Chefe→Corte→Thor. Acopla os plugins que houver (nenhum é obrigatório) e detecta o que fazer: novo, migrar ou, em pasta organizada, auditar · atualizar · plugins · reconfigurar. Nunca move sem o plano aprovado; nunca apaga. Use em /cowork-setup, "organiza minha pasta", "atualiza a organização".
+description: Organiza a pasta de trabalho do advogado (qualquer nome) no método Code-OS: cliente-primeiro, STATE e FICHA por caso, modelos por área, cadeia Zeus→Gandalf→Chefe→Corte→Thor. Sempre em pasta nova e vazia, copiando o que ele já usa (a original fica intacta); em pasta organizada: auditar · atualizar · plugins · reconfigurar. Nunca move sem o plano aprovado; nunca apaga. Use em /cowork-setup, "organiza minha pasta", "atualiza a organização".
 ---
 
 # /cowork-setup — organização da bancada, de ponta a ponta
 
 Você conduz o advogado por um setup que **os scripts executam** e **você só orquestra**. Regra de ouro: rode script → leia a saída → pergunte ao advogado só o que o script apontou → rode o próximo. Tom: técnico-didático, passo a passo, sem pressupor que ele sabe o que é terminal, script ou JSON — ele nunca vê nada disso; vê perguntas e respostas.
 
-**Onde estão os scripts:** `${CLAUDE_PLUGIN_ROOT}/scripts/` (a pasta deste plugin). Se a variável não existir, a pasta do plugin é a que contém este arquivo, um nível acima de `commands/`. Rode tudo **a partir da raiz da pasta COWORK-OS** (o diretório de trabalho da sessão). Exemplo: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/censo.py"`.
+**Onde estão os scripts:** `${CLAUDE_PLUGIN_ROOT}/scripts/` (a pasta deste plugin). Se a variável não existir, a pasta do plugin é a que contém este arquivo, um nível acima de `commands/`. Rode tudo **a partir da raiz da pasta de trabalho** (o diretório onde a sessão foi aberta). O nome da pasta é livre: nunca peça que ela se chame de um jeito, nem a chame por um nome fixo; diga "esta pasta" ou "sua pasta de trabalho". Exemplo: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/censo.py"`.
 
 **Python:** os comandos abaixo usam `python3`. No Windows, se `python3` não existir, use `python` (ou `py -3`) no lugar — o resto é igual.
 
@@ -17,7 +17,8 @@ Você conduz o advogado por um setup que **os scripts executam** e **você só o
 - Não pula fase: cada script exige o artefato da anterior e recusa sem ele.
 - Não preenche o perfil com suposição: campo que o advogado não respondeu fica `[A PREENCHER]` e a auditoria acusa.
 - Não escreve caminho absoluto (`/Users/...`) em arquivo da bancada.
-- Não toca nada fora da pasta COWORK-OS.
+- Não toca nada fora desta pasta. Única exceção: o `origem.py copiar` **lê** a pasta que o advogado usa hoje para copiar de lá; nunca grava, move nem apaga nada nela.
+- Não organiza pasta em uso no lugar. Setup é sempre em pasta **nova e vazia**; o conteúdo antigo entra por cópia.
 - Não renomeia nem move as pastas dos plugins jurídicos (`trabalhista/`, `holding/`…): cada plugin procura a própria pasta **na raiz** da bancada, no app Code e no Cowork. Mover quebraria o plugin.
 - Não exige plugin nenhum. Sem plugin, tudo funciona: o chefe produz na persona a partir de `knowledge/modelos/`, a Corte usa o checklist da bancada.
 
@@ -26,11 +27,13 @@ Você conduz o advogado por um setup que **os scripts executam** e **você só o
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/censo.py"
 ```
 Leia o **modo detectado** e siga a trilha. Se algum script responder **PARADO: esta pasta foi organizada pela vX…**, a pasta foi atualizada pelo outro programa (Claude ou Codex) com um plugin mais novo que o daqui: diga ao advogado para atualizar o cowork-setup neste programa (a mensagem diz como) e pare — nada se regera nem se move com plugin mais velho.
-- **NOVO** (pasta vazia) → Trilha A.
-- **MIGRAR** (formato antigo: `CLIENTES/`, `PERSONA.md`, `MEMORY.md`, `BASE DE CONHECIMENTO/`, casos dentro dos motores; ou pasta montada à mão — muitas vezes para o Codex — por **matéria** na raiz: `Consultivo/`, `Contencioso/`, `Holding/[Projetos-ativos/]`, `_Inbox/`, com `AGENTS.md` próprio) → Trilha B.
+- **NOVO** (pasta vazia) → **Passo 0.1** (de onde vem o conteúdo) e depois Trilha A ou B.
+- **MIGRAR com "Origem: conteúdo copiado de …"** → a cópia já está aqui: Trilha B.
+- **MIGRAR com "Origem: PASTA EM USO"** → **não organize aqui.** Diga, com estas palavras ou parecidas: "Esta é a pasta que você usa hoje, e eu não mexo nela. O setup se faz numa pasta nova e vazia, para a sua ficar intacta como backup. 1) Crie uma pasta nova, com o nome que quiser, **fora** desta (ao lado dela). 2) Abra uma sessão nela. 3) Rode o setup lá e me diga que o seu material está em `<nome desta pasta>`: eu copio de lá." E pare. Só se o aviso do censo disser que a pasta antiga veio **inteira para dentro** desta (uma pasta só na raiz): rode `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/origem.py" achatar` (a configuração antiga, se veio junto, vai para `_sistema/config-antiga/` e não vale aqui), depois `origem.py declarar "<nome da pasta original>"` com a confirmação dele de que a original segue intacta em outro lugar, e o censo de novo.
+- O que o censo reconhece como conteúdo antigo (formato antigo: `CLIENTES/`, `PERSONA.md`, `MEMORY.md`, `BASE DE CONHECIMENTO/`, casos dentro dos motores; ou pasta montada à mão — muitas vezes para o Codex — por **matéria** na raiz: `Consultivo/`, `Contencioso/`, `Holding/[Projetos-ativos/]`, `_Inbox/`, com `AGENTS.md` próprio).
 - **ORGANIZADO** (`_sistema/versao` existe) → versão da pasta menor que a do plugin? Ofereça primeiro **atualizar** (Trilha D). Senão, pergunte o que ele quer: **auditar** (Trilha C) · **plugins** (Trilha P — instalou/removeu plugin) · **reconfigurar** identidade (Trilha E).
 
-**Plugins (nunca trava):** olhe a sua própria lista de skills disponíveis nesta sessão e junte os nomes dos plugins jurídicos (o prefixo antes de `:` — ex.: `trabalhista-adv-os`, `holding-architect`, `marca-inpi-adv-os`). Rode:
+**Plugins (nunca trava; só em pasta NOVA, em cópia já feita ou em pasta ORGANIZADA — em "PASTA EM USO" pare antes, sem rodar mais nada nela):** olhe a sua própria lista de skills disponíveis nesta sessão e junte os nomes dos plugins jurídicos (o prefixo antes de `:` — ex.: `trabalhista-adv-os`, `holding-architect`, `marca-inpi-adv-os`). Rode:
 ```bash
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/plugins.py" detectar --sessao "<nomes separados por vírgula>"
 ```
@@ -38,10 +41,26 @@ Nenhum plugin → siga normalmente (a saída explica que a bancada funciona sem)
 
 Mostre ao advogado o resumo em 5 linhas no máximo: quantos clientes, quantos projetos, o que não foi reconhecido, quais plugins foram acoplados.
 
-## Trilha B — MIGRAR (a mais comum)
+## Passo 0.1 — De onde vem o conteúdo (só em pasta nova e vazia)
+Pergunte uma coisa só: **"Você já trabalha no Claude (ou no Codex) com alguma pasta? Ou tem em algum lugar os seus clientes, modelos e instruções para eu montar esta a partir deles? Se sim, qual é a pasta?"**
+- **Não tem nada** → Trilha A.
+- **Tem, e informou a pasta** → primeiro meça, depois copie (a original não é tocada em nenhum dos dois):
+```bash
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/origem.py" medir "<pasta que ele informou>"
+```
+  Mostre a contagem ("são N arquivos, X MB, nas pastas A, B, C: é esta?") e espere o "sim". Volume ou pastas estranhas (a pasta Documentos inteira, fotos, downloads) → pergunte qual é a pasta de trabalho de verdade. Com o "sim":
+```bash
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/origem.py" copiar "<pasta que ele informou>"
+```
+  Confira na saída `prova de cópia: 0 arquivo(s) faltando ✓`. Se disser **cópia INCOMPLETA**, **pare**, mostre a lista, resolva a causa com ele (pasta na nuvem: "manter baixado") e rode o mesmo `copiar` de novo, **nesta mesma pasta**: ele traz só o que falta. Nunca planeje sobre cópia incompleta. Depois rode o censo de novo: o modo vira MIGRAR, com a origem registrada → Trilha B.
+- **O programa não alcança a pasta** (a saída diz "não achei a pasta… ou este programa não tem acesso") → dê as duas saídas: (a) dar acesso à pasta nesta sessão e repetir; (b) ele mesmo copia o **conteúdo** da pasta antiga para dentro desta (copiar, não mover), e você registra com `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/origem.py" declarar "<nome da pasta original>"` depois de ele confirmar que a original continua onde estava. Censo de novo → Trilha B.
+- **A pasta informada já está organizada pelo cowork-setup** (a saída avisa) → não precisa de pasta nova: ele abre a sessão naquela pasta e roda o setup lá.
+- Tem material em **mais de um lugar** → a pasta de trabalho entra pelo `origem.py copiar`; as outras (só modelos, por exemplo) entram depois, pelo `/modelos importar <pasta>`.
 
-### B1 · Backup (gate humano)
-Antes de qualquer coisa: "Duplique a pasta COWORK-OS no Finder (selecione → ⌘D) ou confirme que tem backup. Confirma?" Sem "sim", pare aqui.
+## Trilha B — MIGRAR a cópia (a mais comum)
+
+### B1 · O backup é a pasta original
+Não há duplicação a fazer: tudo o que segue acontece nesta pasta nova, sobre a cópia. Diga uma vez: "A sua pasta `<nome da origem>` não foi alterada e fica como backup. Não a apague nem trabalhe nela até a auditoria daqui dar aprovado."
 
 ### B2 · Entrevista (o conteúdo é dele — você só pergunta e registra)
 Pré-preencha o que der a partir dos arquivos antigos:
@@ -97,17 +116,18 @@ FAIL → corrija o que é mecânico (rode de novo com `--corrigir`; preencha cam
 ### B7 · Fechar
 1. `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/perfil.py" preferencias` → mostre o bloco e diga: "Copie e cole em **Configurações → Preferências Pessoais** do Claude (substitui o antigo)."
 2. Diga o que mudou, em 8 linhas (uma delas: "a pasta abre igual no Claude e no Codex — `CLAUDE.md` e `AGENTS.md` são a mesma constituição; os agentes do Codex ficam em `.codex/`"): onde estão os clientes, onde está a identidade, o que ficou em `_legado/triagem/` para ele decidir, onde está o relatório (`_sistema/migracao/AUDITORIA-<data>.md`).
-3. Próximos passos: "Feche e reabra a pasta no Cowork (o painel de abertura passa a aparecer e organiza os modelos que você despejar em `knowledge/modelos/_novos/`). Primeira demanda: `/zeus <o que precisa>`. Cliente novo: `/novo-cliente`. Dúvida: `/me-ajuda`. Fim de sessão: `/encerrar`."
+3. Se o conteúdo veio de outra pasta, rode `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/origem.py" mostrar` e diga o que **não veio**: a configuração do programa na pasta antiga (`.claude`, `.codex`: permissões, conectores e ajustes daquela pasta) não é copiada, porque aponta para o caminho antigo. Se um plugin jurídico tinha ajuste próprio lá, ele refaz aqui pelo `/start-<plugin>` ou pela tela de configurações. Depois: "Daqui em diante abra **esta** pasta no Claude, não a antiga. O histórico de conversas, a memória do Claude e qualquer tarefa agendada continuam ligados à pasta antiga: tarefa agendada precisa ser refeita aqui. Guarde a antiga como backup por um tempo; quando quiser, é você quem a arquiva."
+3.1. Próximos passos: "Feche e reabra a pasta no Cowork (o painel de abertura passa a aparecer e organiza os modelos que você despejar em `knowledge/modelos/_novos/`). Primeira demanda: `/zeus <o que precisa>`. Cliente novo: `/novo-cliente`. Dúvida: `/me-ajuda`. Fim de sessão: `/encerrar`."
 4. Termine com 1 linha de como ele pode pedir melhor da próxima vez.
 
-## Trilha A — NOVO (pasta vazia)
+## Trilha A — NOVO (pasta vazia, sem nada para trazer)
 B2 (entrevista, sem importar-legado) → `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/aplicar.py" --novo` → B6 → B7. Depois ofereça criar o primeiro cliente com `/novo-cliente`.
 
 ## Trilha C — AUDITAR
 `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/auditar.py" --corrigir` → explique cada FAIL/AVISO em uma linha de gente e o que fazer. Corrija o mecânico; o que move conteúdo de cliente é decisão dele.
 
 ## Trilha D — ATUALIZAR (plugin mais novo que a organização)
-1. Backup (B1) se a atualização mover pastas — a 1.0 → 1.1 move `knowledge/`.
+1. Backup, se a atualização mover pastas (a 1.0 → 1.1 move `knowledge/`). Aqui não há pasta original de reserva, então o gate é próprio: "Duplique esta pasta (Mac: selecione no Finder → ⌘D · Windows: Copiar e Colar ao lado) ou confirme que tem backup. Confirma?" Sem "sim", pare.
 2. `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/planejar.py"` → o censo viu ORGANIZADO e o plano é de **atualização**: só a mecânica muda. `identidade/` fica como está (exceto a tabela entre marcadores do 05 e as 2 linhas que a 1.0 escreveu no 04 sobre `knowledge/`); `clientes/` e os motores dos plugins não se mexem.
 3. Mostre o plano em linguagem de gente. Na 1.1.0 → 1.1.1 nada se move: só nasce o `AGENTS.md` (a mesma constituição, para o Codex — um `AGENTS.md` que ele já tivesse vai antes para `_legado/anteriores/`) e a pasta `.codex/agents/` com os 5 agentes no formato do Codex. Na 1.0 → 1.1: pastas de `knowledge/` (numeradas, maiúsculas) → `knowledge/modelos/<area>/` organizadas e renomeadas; jurisprudência → `knowledge/jurisprudencia/proprias/`; legislação → `knowledge/legislacao/<tema>/`; `knowledge/templates/` → `_sistema/templates/` (o antigo, com o que ele personalizou, fica em `_legado/knowledge-templates-1.0/`); índices soltos → `_legado/knowledge-antigo/`. Com "aprovo": `planejar.py --aprovar`.
 4. `aplicar.py` → confira `prova de integridade: 0 … ✓` → B4.1 (modelos) → Trilha P (plugins) → Trilha C (auditar).
@@ -123,5 +143,7 @@ A bancada é uma só para os dois programas: o advogado pode abrir a pasta no Cl
 
 ## Falhas conhecidas
 - `python3` não encontrado → diga: "Preciso do Python 3 no computador (macOS já tem). Se falhar, me avise que sigo em modo checklist." Modo checklist = você lê a espec (`${CLAUDE_PLUGIN_ROOT}/espec/estrutura.json`) e faz as verificações à mão, sem mover nada.
-- Pasta em iCloud com arquivos "na nuvem" (não baixados) → o censo conta, mas mover pode falhar: peça para "Manter baixado" a pasta antes de B4.
+- Pasta de origem em iCloud, Drive ou OneDrive com arquivos "na nuvem" (não baixados) → a cópia sai INCOMPLETA e lista os que não vieram: peça para "Manter baixado" a pasta antiga e rode o mesmo `origem.py copiar` de novo, nesta pasta (traz só o que falta).
+- Ele criou a pasta nova **dentro** da antiga → o `origem.py` recusa: peça para criar ao lado, fora dela.
+- Ele insiste em organizar a pasta em uso no lugar → explique que a pasta nova custa uma cópia e deixa a original inteira; não organize no lugar.
 - Nome de cliente duplicado com grafia diferente (`Maria Oliveira` e `MARIA OLIVEIRA ME`) → o plano cria duas pastas; pergunte se é o mesmo cliente e responda a pergunta de destino com o mesmo caminho para unir.

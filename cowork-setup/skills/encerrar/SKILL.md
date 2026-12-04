@@ -1,6 +1,6 @@
 ---
 name: encerrar
-description: Fecha a sessão na bancada COWORK-OS — confere que todo caso tocado teve o STATE.md atualizado (Fase atual · Próximo passo · Histórico), registra o significativo em identidade/06-MEMORIA.md ou no STATE do cliente, atualiza TASKS.md e roda o verificador de estrutura. Use quando o advogado disser /encerrar, "por hoje é isso", "fecha a sessão", "salva tudo", ou antes de encerrar qualquer sessão que tocou pasta de cliente.
+description: Fecha a sessão na bancada do escritório — confere que todo caso tocado teve o STATE.md atualizado (Fase atual · Próximo passo · Histórico), registra o significativo em identidade/06-MEMORIA.md ou no STATE do cliente, atualiza TASKS.md e roda o verificador de estrutura. Use quando o advogado disser /encerrar, "por hoje é isso", "fecha a sessão", "salva tudo", ou antes de encerrar qualquer sessão que tocou pasta de cliente.
 ---
 
 # /encerrar — fechamento da sessão (regra 9 sem git)

@@ -1,6 +1,6 @@
-# Manual do `cowork-setup` — instalar, montar do zero, organizar o que já existe, atualizar
+# Manual do `cowork-setup` — instalar, montar do zero, trazer o que você já tem, atualizar
 
-> Versão 1.1.11 · Para quem usa o Claude (Cowork ou Claude Code) ou o Codex numa pasta chamada **COWORK-OS**, no **Mac ou no Windows**. Você não precisa saber o que é terminal, script ou repositório: tudo acontece no chat, por perguntas e respostas.
+> Versão 1.1.12 · Para quem usa o Claude (Cowork ou Claude Code) ou o Codex numa pasta de trabalho (o nome é seu), no **Mac ou no Windows**. Você não precisa saber o que é terminal, script ou repositório: tudo acontece no chat, por perguntas e respostas.
 
 ## 0. O que é, em 3 linhas
 
@@ -16,7 +16,7 @@ O plugin organiza a sua pasta de trabalho no **método Code-OS**: uma pasta por 
 |---|---|
 | App Claude com Cowork (ou Claude Code) | você já usa |
 | Python 3 | **Mac:** já vem instalado. **Windows:** baixe em python.org e, na instalação, marque **"Add python.exe to PATH"**. Para conferir: abra o Terminal (Mac) ou o Prompt de Comando (Windows) e digite `python3 --version` (Mac) ou `python --version` (Windows). |
-| A pasta **COWORK-OS** | a que você já usa, ou uma nova e vazia |
+| Uma pasta **nova e vazia** | crie agora, com o nome que quiser. A pasta que você já usa não é organizada no lugar: o setup copia dela e ela fica como backup |
 | Seus plugins jurídicos (`trabalhista-adv-os`, `holding-architect`…) | **opcionais** — ele acopla os que estiverem instalados e segue sem eles |
 | Seus modelos de peças e contratos | onde estiverem: ele copia de uma pasta do computador, ou você arrasta para `knowledge/modelos/_novos/` |
 
@@ -50,7 +50,7 @@ No Mac, dá também pelo Terminal com o `codex` do app: `/Applications/Codex.app
 
 Depois de instalar, **feche o app de vez e abra de novo** (Mac: ⌘Q · Windows: feche também pela bandeja do sistema); o plugin aparece em **Plugins → Instalados**. Para atualizar, o mesmo pedido com `codex plugin marketplace upgrade cowork-setup-marketplace`. **Windows:** Python 3 do python.org com "Add python.exe to PATH" (o instalador traz o `py`, que os hooks do plugin usam no Codex).
 
-As skills aparecem numa sessão nova, com `$`: `$cowork-setup`, `$zeus`, `$modelos`… (nome completo `$cowork-setup:zeus`). Na primeira sessão, confie nos hooks do plugin (terminal: `/hooks`) — é o que faz o painel de abertura aparecer; enquanto isso, `$comecar` e `$encerrar` fazem o mesmo papel. Marque a pasta COWORK-OS como **confiável** quando o Codex perguntar: é o que permite a ele ler os agentes da bancada em `.codex/agents/`.
+As skills aparecem numa sessão nova, com `$`: `$cowork-setup`, `$zeus`, `$modelos`… (nome completo `$cowork-setup:zeus`). Na primeira sessão, confie nos hooks do plugin (terminal: `/hooks`) — é o que faz o painel de abertura aparecer; enquanto isso, `$comecar` e `$encerrar` fazem o mesmo papel. Marque a pasta de trabalho como **confiável** quando o Codex perguntar: é o que permite a ele ler os agentes da bancada em `.codex/agents/`.
 
 ### Claude e Codex na mesma pasta
 A bancada é **uma só**. Pode abrir a mesma pasta no Claude hoje e no Codex amanhã:
@@ -60,12 +60,12 @@ A bancada é **uma só**. Pode abrir a mesma pasta no Claude hoje e no Codex ama
 - **plugin jurídico** funciona no programa em que estiver instalado — instale-o no Claude, no Codex ou nos dois.
 Ao montar a bancada no Codex, a primeira gravação em `.codex/agents/` pede sua aprovação (o Codex protege essa pasta). Montou no Claude? Ela já sai pronta para o Codex.
 - **Os dois ao mesmo tempo** funcionam, desde que não editem o mesmo caso juntos. Mantenha o cowork-setup na **mesma versão** nos dois: se um estiver mais velho, ele só lê e pede para atualizar (nada se desfaz).
-- **Já tinha uma pasta montada para o Codex** (com `AGENTS.md`, `Consultivo/`, `Contencioso/`, `Holding/`, `_Inbox/`)? É o modo **organizar o que já existe**: cada caso vira uma pergunta ("de qual cliente, para onde?"), ganha STATE no destino, e nada se apaga.
+- **Já tinha uma pasta montada para o Codex** (com `AGENTS.md`, `Consultivo/`, `Contencioso/`, `Holding/`, `_Inbox/`)? Ela entra pela mesma porta (pasta nova + cópia, seção 4): cada caso vira uma pergunta ("de qual cliente, para onde?"), ganha STATE no destino, e nada se apaga.
 
 ## 3. Montar do zero (pasta nova e vazia)
 
-1. Crie a pasta `COWORK-OS` (Mac: Finder → Nova Pasta · Windows: Explorador → Nova pasta) e abra-a no Cowork.
-2. Digite **`/cowork-setup`**. Ele detecta "pasta vazia" → modo **NOVO**.
+1. Crie uma pasta nova, com o nome que quiser (Mac: Finder → Nova Pasta · Windows: Explorador → Nova pasta), e abra a sessão nela.
+2. Digite **`/cowork-setup`**. Ele detecta "pasta vazia" e pergunta se você já trabalha com alguma pasta ou tem material para trazer. Responda "não" → modo **NOVO**.
 3. Responda a **entrevista** (6 blocos, um por vez):
    1. quem você é — nome, OAB, escritório, cidade, como quer ser chamado, nome que assina;
    2. atuação — áreas, polos que nunca atua (ex.: "trabalhista só pela empresa"), ferramentas, onde a pasta está;
@@ -80,12 +80,12 @@ Ao montar a bancada no Codex, a primeira gravação em `.codex/agents/` pede sua
 
 Tempo: 15 a 25 minutos, quase todo na entrevista.
 
-## 4. Organizar uma pasta que já existe (migrar)
+## 4. Trazer o que você já tem (pasta nova + cópia)
 
-É o caso de quem já tem o COWORK-OS com `CLIENTES/`, `PERSONA.md`, `MEMORY.md`, `BASE DE CONHECIMENTO/` e as pastas dos plugins.
+É o caso de quem já trabalha no Claude ou no Codex com uma pasta: `CLIENTES/`, `PERSONA.md`, `MEMORY.md`, `BASE DE CONHECIMENTO/`, as pastas dos plugins, ou uma organização feita à mão. **Essa pasta não é organizada no lugar.** Você cria uma pasta nova, o setup copia o conteúdo para ela e organiza a cópia. A original fica inteira.
 
-1. Abra a pasta no Cowork e digite **`/cowork-setup`**. Ele faz o **censo** (não muda nada) e resume: quantos clientes, quantos casos, o que não reconheceu, quais plugins tem.
-2. **Backup** — ele pede: duplique a pasta (Mac: selecione no Finder → ⌘D · Windows: botão direito → Copiar, depois Colar na mesma pasta) e responda "sim". Sem isso ele não continua.
+1. Crie uma pasta **nova e vazia**, com o nome que quiser, **fora** da pasta antiga (ao lado dela), abra a sessão nela e digite **`/cowork-setup`**.
+2. **De onde vem o conteúdo** — ele pergunta qual pasta você usa hoje, copia tudo de lá e mostra a **prova de cópia** (quantos arquivos vieram; nenhum pode faltar). Se o programa não alcançar a pasta, você mesmo copia o conteúdo para dentro da nova (copiar, não mover) e avisa. Depois ele faz o **censo** e resume: quantos clientes, quantos casos, o que não reconheceu, quais plugins tem. A pasta antiga é o seu backup: não a apague nem trabalhe nela até a auditoria dar aprovado.
 3. **Entrevista** — igual à seção 3, mas pré-preenchida com o que ele leu no seu `PERSONA.md`, `CLAUDE.md` e `MEMORY.md` antigos. Você confirma ou corrige.
 4. **Plano** — ele mostra o de→para de cada pasta e arquivo e faz **perguntas** só sobre o que não conseguiu decidir sozinho:
    - "qual a área deste caso?" (quando a pasta não diz — ex.: `CONSULTIVO/Contrato X`);
@@ -96,7 +96,7 @@ Tempo: 15 a 25 minutos, quase todo na entrevista.
 5. **Aplicar** — ele move, cria os `STATE.md`/`FICHA.md`/`CADASTRO.md`, gera a identidade e prova a integridade: **todo arquivo original é reencontrado** (por conteúdo). Se algo não fechar, ele para e mostra.
 6. **Casos vivos** — ele lista os casos migrados e pergunta quais estão vivos; nesses, preenche Demanda, Fase atual, Decisões fixadas e Próximo passo a partir do STATE antigo (que fica em `historico/`), marcando `[REVISAR]`.
 7. **Auditoria** — 15 verificações; corrige sozinho o que é mecânico; o que sobra vira lista para você (`_legado/triagem/`, memórias a absorver).
-8. Cole o bloco em **Preferências Pessoais**, feche e reabra a pasta.
+8. Cole o bloco em **Preferências Pessoais**, feche e reabra a pasta **nova**. É nela que você trabalha daqui em diante. O histórico de conversas e a memória do Claude continuam ligados à pasta antiga, e tarefa agendada precisa ser refeita na nova.
 
 O que muda na sua pasta antiga:
 
@@ -120,7 +120,7 @@ O que muda na sua pasta antiga:
 
 **Da 1.1.0 para a 1.1.1** nada se move: nasce o `AGENTS.md` (a mesma constituição, para o Codex — se você já tinha um `AGENTS.md`, ele vai antes para `_legado/anteriores/`) e a pasta `.codex/agents/` com os 5 agentes.
 
-**Da 1.1.1 até a 1.1.11** nada se move. A 1.1.2 traz a trava de versão (Claude e Codex com versões diferentes: o mais velho só lê e pede para atualizar) e o Histórico do caso passa a dizer quem fez (`· Claude` ou `· Codex`). A 1.1.3 muda o jeito de trabalhar do Zeus e do Gandalf (seção 9.1) e o modelo do STATE ganha o campo "alvo do cliente". A 1.1.4 só corrige os hooks no Codex. A 1.1.5 faz o cowork-setup deixar em paz uma pasta organizada pelo iAPX OS (quem passou para o iAPX OS e ainda tem o cowork-setup ligado). **No Codex**, o atualizar regrava `.codex/agents/` (é por ali que o Zeus e o Gandalf novos chegam à pasta) e pede para confiar de novo nos hooks (`/hooks`). A 1.1.7 muda só os modelos: a FICHA ganha a seção "Agenda do caso" (data, hora, o quê, onde, o que levar) e a linha "Valor da causa ou do negócio" com índice e data-base, e o CADASTRO ganha a linha de honorários (contratado · recebido · a vencer · vencido). Valem para os casos novos; nos já abertos, acrescente quando quiser. A mesma versão traz os painéis opcionais do Claude Code (seção 14). A 1.1.8 só corrige a conferência (selo do Thor e linha da Corte) e atualiza este manual. A 1.1.9 muda o teto de devoluções: a Corte e o Thor passam a ter 2 devoluções cada, contadas à parte (antes eram 2 no total); o atualizar regrava a regra no `CLAUDE.md` da pasta. A 1.1.10 só corrige o reconhecimento dos plugins no app Claude para computador (Mac e Windows). A 1.1.11 corrige a revisão do plugin bancário na tabela de áreas e o censo de pasta já organizada.
+**Da 1.1.1 até a 1.1.12** nada se move. A 1.1.2 traz a trava de versão (Claude e Codex com versões diferentes: o mais velho só lê e pede para atualizar) e o Histórico do caso passa a dizer quem fez (`· Claude` ou `· Codex`). A 1.1.3 muda o jeito de trabalhar do Zeus e do Gandalf (seção 9.1) e o modelo do STATE ganha o campo "alvo do cliente". A 1.1.4 só corrige os hooks no Codex. A 1.1.5 faz o cowork-setup deixar em paz uma pasta organizada pelo iAPX OS (quem passou para o iAPX OS e ainda tem o cowork-setup ligado). **No Codex**, o atualizar regrava `.codex/agents/` (é por ali que o Zeus e o Gandalf novos chegam à pasta) e pede para confiar de novo nos hooks (`/hooks`). A 1.1.7 muda só os modelos: a FICHA ganha a seção "Agenda do caso" (data, hora, o quê, onde, o que levar) e a linha "Valor da causa ou do negócio" com índice e data-base, e o CADASTRO ganha a linha de honorários (contratado · recebido · a vencer · vencido). Valem para os casos novos; nos já abertos, acrescente quando quiser. A mesma versão traz os painéis opcionais do Claude Code (seção 14). A 1.1.8 só corrige a conferência (selo do Thor e linha da Corte) e atualiza este manual. A 1.1.9 muda o teto de devoluções: a Corte e o Thor passam a ter 2 devoluções cada, contadas à parte (antes eram 2 no total); o atualizar regrava a regra no `CLAUDE.md` da pasta. A 1.1.10 só corrige o reconhecimento dos plugins no app Claude para computador (Mac e Windows). A 1.1.11 corrige a revisão do plugin bancário na tabela de áreas e o censo de pasta já organizada. A 1.1.12 traz a legislação dentro do plugin e a conferência das citações antes da Corte (seção 7, `/jurisprudencia`); na sua pasta só muda o texto de `knowledge/legislacao/README.md`, e só se você não o tiver editado.
 
 **Da 1.0 para a 1.1, o plano faz isto na sua `knowledge/`:**
 
@@ -152,7 +152,7 @@ A área de cada pasta é decidida pela pasta inteira (nome da pasta + nomes e co
 | **`/comecar`** | ao abrir a pasta (ou quando o painel automático não apareceu) | lê `identidade/` e `TASKS.md`; imprime pendências, casos com próximo passo e o estado da estrutura | painel de abertura | produzir |
 | **`/zeus`** | **toda demanda de cliente**: "contestação do X", "contrato para Y", "responde o cliente Z" | classifica (tipo · área · cliente · tier), confere conflito de interesses, acha ou cria a pasta, **confere o escopo do contrato quando o pedido é novo** (seção 9.1), chama Gandalf se precisar de brief, dispara o Chefe (modelo canônico + plugin da área, se houver), a Corte e o Thor, grava os gates no STATE | o entregável na pasta do caso + STATE atualizado | redigir ele mesmo; pular Corte ou Thor |
 | **`/modelos`** | guardar, achar ou corrigir modelo | organiza o que você despejou em `knowledge/modelos/_novos/` (área, nomes em minúsculas, índice); copia de uma pasta do computador; `mover` corrige a área; `indexar` refaz os índices | `knowledge/modelos/<area>/` + `INDEX.md` | apagar (duplicado vai para `_legado/`) |
-| **`/jurisprudencia`** | pesquisar ou guardar jurisprudência, súmula, doutrina, lei | Jus IA por área e situação de uso; súmulas e temas (STF · STJ · TST · TJSP · TRT-15 · CJF · FONAJE) embarcados; decisões próprias; doutrina com página; legislação por tema — sempre com nível de citação | `knowledge/jurisprudencia/` · `doutrina/` · `legislacao/` | citar sem nível |
+| **`/jurisprudencia`** | pesquisar ou guardar jurisprudência, súmula, doutrina, lei | Jus IA por área e situação de uso; súmulas e temas (STF · STJ · TST · TJSP · TRT-15 · CJF · FONAJE) embarcados; decisões próprias; doutrina com página; Constituição, códigos e leis federais embarcados, consultados por artigo; conferência das citações de uma peça; legislação por tema — sempre com nível de citação | `knowledge/jurisprudencia/` · `doutrina/` · `legislacao/` | citar sem nível |
 | **`/me-ajuda`** | qualquer dúvida sobre a bancada | olha o estado da pasta e responde pelo mapa de comandos, terminando com o próximo passo | uma resposta e o próximo comando | fazer trabalho de caso (isso é `/zeus`) |
 | **`/gandalf`** | antes de qualquer peça ou contrato (T≥2) | entrevista você e escreve o brief no STATE (Demanda · Como começa · Como termina · Critério de aceite) e abre a FICHA (partes, cronologia, fatos confirmados/relatados/lacunas, matriz de provas); separa pedido, sugestão e aceite do cliente, registra o alvo do cliente à parte do prazo fatal e oferece um rascunho de confirmação ao cliente | STATE briefado + FICHA | presumir dado que falta |
 | **`/novo-cliente "Nome"`** | cliente novo | cria `clientes/nome/` com STATE (índice), `cadastro/CADASTRO.md`, `cadastro/documentos/` | a pasta do cliente | criar caso (isso é `/novo-projeto`) |
@@ -170,7 +170,7 @@ A área de cada pasta é decidida pela pasta inteira (nome da pasta + nomes e co
 > Mapa visual (as cinco camadas, o que há dentro de um caso, a cadeia de comando): página "A pasta em um olhar" do `MANUAL.pdf`.
 
 ```
-COWORK-OS/
+<sua pasta de trabalho>/
 ├── CLAUDE.md · TASKS.md               constituição (do plugin, regenerada) · pendências (suas)
 ├── identidade/
 │   ├── 00-PERFIL-MESTRE.md            SUAS regras invioláveis — prevalecem sobre tudo
@@ -186,7 +186,7 @@ COWORK-OS/
 │   │   └── _novos/                    caixa de entrada: despeje aqui; a abertura da sessão organiza sozinha
 │   ├── jurisprudencia/                jusia/ (Jus IA, nível 2) · proprias/ (dos seus casos, nível 1) · súmulas embarcadas no plugin
 │   ├── doutrina/                      jusia/ · proprias/ (autor · obra · edição · página)
-│   └── legislacao/<tema>/             normas com fonte e data; revogada em nao-vigente/
+│   └── legislacao/<tema>/             normas com fonte e data; revogada em nao-vigente/ (Constituição, códigos e leis federais vêm no plugin)
 ├── <plugin>/                          pastas dos seus plugins jurídicos, na RAIZ (é onde o plugin as procura; não mover, não renomear)
 ├── _sistema/                          do plugin: versão, áreas, plugins acoplados, templates/ (STATE · FICHA · CADASTRO), plano, auditorias — não editar
 └── _legado/                           o que veio de antes e espera sua decisão
@@ -268,7 +268,7 @@ Se você mexer numa pasta de cliente e tentar encerrar sem atualizar o STATE, o 
 | Modelo foi para `geral/` ou para a área errada | `/modelos mover <arquivo> <area>` |
 | Aviso `MOTOR` (pasta de plugin fora da raiz) | devolva a pasta para a raiz: é lá que o plugin a procura |
 | Comandos aparecem como `/cowork-setup:zeus` | é o prefixo do plugin; o atalho `/zeus` funciona quando não há conflito |
-| Quero desfazer | nada foi apagado: `_sistema/migracao/MIGRACAO.md` lista cada movimento; a cópia que você fez no passo do backup é a volta |
+| Quero desfazer | nada foi apagado: `_sistema/migracao/MIGRACAO.md` lista cada movimento; a sua pasta original, que o setup não altera, é a volta |
 
 ## 12. Preferências Pessoais
 
@@ -283,6 +283,7 @@ No fim do setup o plugin imprime um bloco ("Quem sou · Minha bancada · Como tr
 | Versão | O que mudou |
 |---|---|
 | 1.1.3 · 13/10/2026 | Zeus confere o escopo do contrato antes de produzir (incluído · correção nossa · extra · ambíguo; você decide cortesia, aditivo ou cobrar depois) · Gandalf separa pedido, sugestão e aceite, registra o alvo do cliente e oferece rascunho de confirmação · STATE com "alvo do cliente". |
+| 1.1.12 · 03/12/2026 | Duas travas contra citação errada. **Legislação no plugin:** a Constituição, os códigos (CC, CPC, CDC, CLT, CTN, CP, CPP) e as leis federais mais usadas, mais a Lei 10.705/2000-SP (78 normas, retrato de 22/10/2026), vêm dentro do plugin, como as súmulas. Peça "o que diz o art. 927 do Código Civil" e o artigo vem inteiro, com o link do Planalto para conferir; nada é copiado para a sua pasta. **Conferência de citações:** antes da Corte, o Zeus confere cada artigo, súmula e tema citado na peça; artigo que não existe na lei, ou súmula cancelada citada como vigente, volta para ajuste. Lei que o plugin não traz aparece como "fora da base": não é erro, é para conferir na fonte. A conferência prova que o artigo existe, não que diz o que a peça afirma: conferir na fonte oficial continua sendo seu. Rode `/cowork-setup → atualizar`. Nada se move na pasta. |
 | 1.1.11 · 03/12/2026 | Correções: a tabela de áreas mandava o bancário para a skill de filtro de citações (`auditoria-juris-pre-envio`); a revisão R1-R4 do plugin bancário é a `protocolo-p4-bancario`. O censo de uma pasta já organizada chamava o `CLAUDE.md`, o `AGENTS.md` e o `TASKS.md` do próprio plugin de "identidade antiga". Rode `/cowork-setup → atualizar` e `→ plugins`. Nada se move na pasta. |
 | 1.1.10 · 03/12/2026 | Correção: no app Claude para computador (aba Code e Cowork), o cowork-setup não enxergava os plugins jurídicos instalados pela tela de plugins do app, e a tabela de áreas voltava sem plugin ("— (persona)") a cada abertura. Agora ele lê também a lista de plugins do app. Rode `/cowork-setup → plugins` uma vez depois de atualizar. Nada se move na pasta. |
 | 1.1.9 · 23/11/2026 | Teto de devoluções por revisão: a Corte devolve no máximo 2× e o Thor no máximo 2×, contados à parte; na 3ª do mesmo, o Zeus para e pergunta a você. Antes eram 2 no total, o que fazia o Zeus perguntar cedo demais quando a Corte já tinha pedido ajuste. Nada se move na pasta. |

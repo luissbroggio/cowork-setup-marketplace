@@ -1,6 +1,6 @@
 ---
 name: comecar
-description: Abre a sessão na bancada COWORK-OS — lê identidade/ e TASKS.md, imprime o painel dos casos com próximo passo e o estado da estrutura. Use quando o advogado disser /comecar, "bom dia", "o que temos hoje", "onde paramos", ou no início de qualquer sessão em que o painel automático não apareceu.
+description: Abre a sessão na bancada do escritório — lê identidade/ e TASKS.md, imprime o painel dos casos com próximo passo e o estado da estrutura. Use quando o advogado disser /comecar, "bom dia", "o que temos hoje", "onde paramos", ou no início de qualquer sessão em que o painel automático não apareceu.
 ---
 
 # /comecar — abertura da sessão

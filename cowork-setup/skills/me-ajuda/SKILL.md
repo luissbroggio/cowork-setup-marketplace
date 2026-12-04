@@ -1,6 +1,6 @@
 ---
 name: me-ajuda
-description: Socorro para qualquer dúvida sobre a bancada COWORK-OS — mecânica ("como abro um caso?", "onde ponho meu modelo?"), plugin, erro, orientação ("e agora?"). Termina sempre com o próximo comando; demanda de cliente vai para /zeus. Use quando o advogado disser /me-ajuda, "me ajuda", "como faço", "não sei", "não consigo", "deu erro", "não entendi".
+description: Socorro para qualquer dúvida sobre a bancada do escritório — mecânica ("como abro um caso?", "onde ponho meu modelo?"), plugin, erro, orientação ("e agora?"). Termina sempre com o próximo comando; demanda de cliente vai para /zeus. Use quando o advogado disser /me-ajuda, "me ajuda", "como faço", "não sei", "não consigo", "deu erro", "não entendi".
 ---
 
 # /me-ajuda — qualquer coisa que ele não saiba

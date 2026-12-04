@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""F0 — Censo: inventário da pasta COWORK-OS. Não move nada. Grava _sistema/censo.json e imprime o resumo.
+"""F0 — Censo: inventário da pasta de trabalho (a bancada; o nome da pasta é livre). Não move nada. Grava _sistema/censo.json e imprime o resumo.
 Uso: python3 censo.py [--raiz <pasta>] [--json]
 Reconhece: o formato antigo (prompt de setup: CLAUDE/MEMORY/PERSONA na raiz, BASE DE CONHECIMENTO, CLIENTES/<x>/CONSULTIVO|CONTENCIOSO
 com STATE/memory por caso), os motores dos plugins (/start-*) e o formato novo (clientes/, identidade/, _sistema/)."""
-import argparse, json, re, sys
+import argparse, json, os, re, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cwos import *
@@ -110,6 +110,7 @@ def censo_motor(d: Path) -> dict:
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--raiz"); ap.add_argument("--json", action="store_true")
+    ap.add_argument("--no-lugar", action="store_true", help="aceita organizar no lugar uma pasta em uso (só testes do motor; o comando nunca usa)")
     a = ap.parse_args(); root = raiz(a.raiz); esp = espec()
     ra = {norm(k): k for k in esp["legado_antigo"]["raiz_arquivos"]}
     rp = mapa_legado(esp, "raiz_pastas")
@@ -172,6 +173,17 @@ def main():
         out["modo"] = "migrar"
     else:
         out["modo"] = "novo"
+    org = ler_json(root / "_sistema" / "origem.json")
+    out["origem"] = {"pasta": org.get("pasta"), "modo": org.get("modo"), "completa": org.get("completa", True)} if org else None
+    if org and not org.get("completa", True):
+        out["avisos"].append(f"A cópia de `{org.get('pasta')}` ficou INCOMPLETA ({len(org.get('nao_copiados') or [])} arquivo(s) não vieram). Rode `origem.py copiar` de novo com a mesma pasta: ele traz só o que falta. Não planeje antes disso.")
+    ani = pasta_aninhada(root)
+    if ani and not out["versao_instalada"]:
+        out["modo"] = "migrar"; out["motores"] = [m for m in out["motores"] if m["nome"] != ani.name]
+        out["avisos"].append(f"A raiz só tem a pasta `{ani.name}/`: a pasta antiga veio inteira para dentro desta. Rode `origem.py achatar` e o censo de novo.")
+    if out["modo"] == "migrar" and not ani:
+        if not org:
+            out["avisos"].append("Esta pasta já tem conteúdo e não nasceu de cópia. O setup se faz em pasta NOVA e vazia: crie uma, abra a sessão nela e rode o setup lá (ele copia o conteúdo daqui; esta fica intacta, como backup).")
     if out["modo"] == "migrar" and out["clientes_novo"] and not out["clientes_legado"]:
         out["avisos"].append("Há clientes/ no formato novo sem _sistema/versao — parece organização parcial; o plano completa o que falta.")
     if out["versao_instalada"] and out["versao_instalada"] != out["versao_plugin"]:
@@ -182,13 +194,21 @@ def main():
     for m in out["motores"]:
         nom = [c for c in m["casos"] if c["arquivos"] > 0]
         if nom: out["avisos"].append(f"Motor {m['nome']}/casos/ tem {len(nom)} caso(s) com arquivos — dado de cliente deve migrar para clientes/.")
-    gravar_json(sistema(root) / "censo.json", out)
+    out["em_uso"] = out["modo"] == "migrar" and not org and not ani
+    no_lugar = a.no_lugar or os.environ.get("COWORK_NO_LUGAR") == "1"
+    if not out["em_uso"] or no_lugar:   # pasta em uso: o censo só lê; nada é gravado nela
+        gravar_json(sistema(root) / "censo.json", out)
     if a.json:
         print(json.dumps(out, ensure_ascii=False, indent=2)); return
     # resumo humano
     print(f"=== CENSO · {root.name} · {out['data']} ===")
     print(f"Modo detectado: {out['modo'].upper()}   (plugin {out['versao_plugin']} · instalada: {out['versao_instalada'] or '—'})")
     print(f"Arquivos na pasta: {out['arquivos_total']}")
+    if out["modo"] == "migrar":
+        if ani: print(f"Origem: pasta antiga dentro desta, um nível abaixo (`{ani.name}/`) → origem.py achatar")
+        elif out["origem"] and not out["origem"]["completa"]: print(f"Origem: cópia INCOMPLETA de `{out['origem']['pasta']}` → repetir origem.py copiar")
+        elif out["origem"]: print(f"Origem: conteúdo copiado de `{out['origem']['pasta']}` (a original segue intacta)")
+        else: print("Origem: PASTA EM USO, sem cópia registrada → orientar pasta nova e vazia. Nada foi gravado aqui.")
     print(f"Raiz: " + ", ".join(f"{i['nome']}[{i['classe']}]" for i in out["raiz_itens"]) if out["raiz_itens"] else "Raiz: (vazia)")
     if out["motores"]:
         print("Motores de plugin (ficam onde estão): " + ", ".join(f"{m['nome']}({len(m['casos'])} casos)" for m in out["motores"]))
@@ -214,7 +234,7 @@ def main():
     if out["desconhecidos"]:
         print("Não reconhecidos (vão perguntar): " + ", ".join(out["desconhecidos"]))
     for av in out["avisos"]: print("! " + av)
-    print(f"Gravado: _sistema/censo.json")
+    print("Gravado: _sistema/censo.json" if (not out["em_uso"] or no_lugar) else "Nada gravado: pasta em uso.")
 
 if __name__ == "__main__":
     main()

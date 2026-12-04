@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """SessionStart do cowork-setup: painel de abertura da bancada (também roda pelo /comecar). Nunca bloqueia e nunca quebra a sessão:
-qualquer falha vira uma linha de aviso. Silencioso se a pasta não é uma COWORK-OS (e não tem cara de formato antigo).
+qualquer falha vira uma linha de aviso. Silencioso se a pasta não é uma bancada do cowork-setup (e não tem cara de formato antigo).
 Em pasta organizada: carimbo da sessão · versão · TASKS · modelos despejados em knowledge/modelos/_novos/ organizados por área ·
 plugins acoplados (nenhum é obrigatório) · 10 casos com o próximo passo · resumo da estrutura."""
 import os, subprocess, sys, time
@@ -16,11 +16,11 @@ def rodar(*args) -> str:
 
 def main():
     if bancada_iapx(root):   # pasta do iAPX OS: nada de carimbo, plugins.json, roteamento ou modelos (ele cuida disso)
-        print("=== COWORK-OS · " + aviso_iapx() + " ==="); return
+        print("=== BANCADA · " + aviso_iapx() + " ==="); return
     if not (root / "_sistema" / "versao").exists():
         antigo = any((root / n).exists() for n in ("CLIENTES", "PERSONA.md", "BASE DE CONHECIMENTO", "Base de Conhecimento"))
         if antigo or ((root / "clientes").is_dir() and not (root / "CLAUDE.md").exists()):
-            print(f"=== COWORK-OS · esta pasta ainda não está organizada no método. Rode {cmd('cowork-setup')} (não move nada sem você aprovar). ===")
+            print(f"=== BANCADA · esta pasta ainda não está organizada no método. Rode {cmd('cowork-setup')}: ele orienta a pasta nova e não mexe nesta. ===")
         return
     for nome in (".sessao", f".sessao-{runtime()}" if runtime() else None):   # carimbo por programa: Claude e Codex abertos ao mesmo tempo não se atropelam
         if nome:
@@ -28,7 +28,7 @@ def main():
             except Exception: pass
     v = (root / "_sistema" / "versao").read_text(encoding="utf-8").strip()
     vp = (S.parent / "espec" / "VERSAO").read_text(encoding="utf-8").strip()
-    print(f"=== COWORK-OS · {time.strftime('%Y-%m-%d')} · organização v{v} ===")
+    print(f"=== BANCADA · {time.strftime('%Y-%m-%d')} · organização v{v} ===")
     print(f"Leia identidade/ (00 → 06) antes de qualquer tarefa. Demanda de cliente entra por {cmd('zeus')}. Pasta nova só por {cmd('novo-cliente')} e {cmd('novo-projeto')}.")
     if bancada_mais_nova(root): print("! " + aviso_mais_nova(v))
     elif v != vp: print(f"! Plugin v{vp} > organização v{v}: rode {cmd('cowork-setup')} → atualizar (mostra o plano antes de mexer).")

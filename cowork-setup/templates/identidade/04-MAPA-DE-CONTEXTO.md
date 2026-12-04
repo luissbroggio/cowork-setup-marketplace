@@ -6,7 +6,7 @@
 | Camada | Onde | O que guarda |
 |---|---|---|
 | Preferências Pessoais (Configurações do Claude) | fora da pasta | quem sou em 10 linhas + a instrução de ler esta pasta |
-| Esta pasta COWORK-OS | raiz | tudo do escritório: identidade, clientes, knowledge, motores dos plugins |
+| Esta pasta de trabalho | raiz | tudo do escritório: identidade, clientes, knowledge, motores dos plugins |
 | Memória | `identidade/06-MEMORIA.md` | decisões e preferências que valem em todos os casos |
 | Memória de caso | `clientes/<x>/STATE.md` e `<projeto>/STATE.md` + `FICHA.md` | o que vale só para aquele cliente / caso |
 {{CAMADAS_EXTRAS}}

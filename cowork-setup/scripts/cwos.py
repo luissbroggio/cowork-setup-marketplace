@@ -196,6 +196,18 @@ def eh_motor(d: Path, esp: dict | None = None) -> bool:
         return True
     return any((d / m).exists() for m in esp["motores"]["marcadores"])
 
+def pasta_aninhada(root: Path) -> Path | None:
+    """A pasta antiga foi arrastada INTEIRA para dentro desta: a raiz tem uma pasta só e o conteúdo de bancada está um nível abaixo.
+    Vale pelo que há dentro (arquivos e pastas de raiz do formato antigo, clientes/, motores), não pelo nome."""
+    fora = {".DS_Store", ".git", ".claude", "__pycache__", ".Trash", "desktop.ini", "Icon\r", ".codex", "_sistema"}
+    itens = [f for f in root.iterdir() if f.name not in fora]
+    if len(itens) != 1 or not itens[0].is_dir() or (root / "_sistema" / "versao").exists(): return None
+    d = itens[0]; esp = espec(); leg = esp["legado_antigo"]
+    if d.name in esp["motores"]["conhecidos"] or d.name in esp["raiz"]["pastas"] or d.name in esp["raiz"]["opcionais"]: return None
+    marcas = {norm(k) for k in leg["raiz_arquivos"]} | {norm(k) for k in leg["raiz_pastas"]} | {norm(k) for k in leg.get("raiz_por_materia", {})} | {"clientes", "identidade"}
+    filhos = [f for f in d.iterdir() if f.name not in fora]
+    return d if any(norm(f.name) in marcas or f.name in esp["motores"]["conhecidos"] for f in filhos) else None
+
 def secao(texto: str, titulo: str) -> str | None:
     """Corpo da seção `## <titulo>` até a próxima `## `; None se não houver.
     Só vale o cabeçalho no começo da linha: `## Gates` citado no meio de uma frase (no brief, por exemplo) não conta."""

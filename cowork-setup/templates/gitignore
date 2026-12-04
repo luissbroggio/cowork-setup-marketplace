@@ -1,4 +1,4 @@
-# COWORK-OS — .gitignore (dormente: só age se um dia a pasta virar repositório git)
+# Bancada — .gitignore (dormente: só age se um dia a pasta virar repositório git)
 # Fica de fora o que é gerado pela máquina/plugin ou carrega caminho absoluto local.
 .claude/settings.local.json
 **/.claude/settings.local.json

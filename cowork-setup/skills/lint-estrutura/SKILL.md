@@ -1,6 +1,6 @@
 ---
 name: lint-estrutura
-description: 'Verifica e corrige a organização da bancada COWORK-OS contra a espec do plugin (STATE.md · FICHA.md · entrada/ · pesquisas/ · historico/ · nomes em slug · sem _versoes · entregável só em pasta de projeto · caminho absoluto zero · dado de cliente fora dos motores). Use quando o advogado disser /lint-estrutura, "confere a organização", "tem algo fora do lugar?", "a estrutura está certa?", ou quando o painel de abertura mostrar "estrutura: N erro(s)".'
+description: 'Verifica e corrige a organização da bancada do escritório contra a espec do plugin (STATE.md · FICHA.md · entrada/ · pesquisas/ · historico/ · nomes em slug · sem _versoes · entregável só em pasta de projeto · caminho absoluto zero · dado de cliente fora dos motores). Use quando o advogado disser /lint-estrutura, "confere a organização", "tem algo fora do lugar?", "a estrutura está certa?", ou quando o painel de abertura mostrar "estrutura: N erro(s)".'
 ---
 
 # /lint-estrutura — a organização como regra em código

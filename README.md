@@ -1,4 +1,4 @@
-# cowork-setup — organize sua pasta COWORK-OS no método Code-OS
+# cowork-setup — organize sua pasta de trabalho no método Code-OS
 
 Plugin gratuito para o **Claude** (Cowork ou Code) **e para o Codex** (terminal ou app) que organiza a pasta de trabalho do escritório: **um lugar por cliente**, um `STATE.md` por caso (onde o trabalho está), uma `FICHA.md` por caso (o que sabemos e o que provamos), versões antigas em `historico/`, os seus **modelos canônicos por área** em `knowledge/modelos/` (é deles que toda peça parte), bases de jurisprudência, doutrina e legislação com nível de citação, e uma cadeia de comando que impede o Claude de "inventar": **Zeus** organiza → **Gandalf** faz o brief → **Chefe** produz a partir do seu modelo → **Corte** revisa o mérito, fora do contexto de quem escreveu → **Thor** confere a entrega.
 
@@ -27,9 +27,9 @@ Depois de instalar: **feche o app de vez e abra de novo** (no Mac, ⌘Q; no Wind
 Os plugins jurídicos que você já usa continuam iguais (e as pastas deles continuam na raiz, onde eles as procuram). Plugin jurídico funciona no programa em que está instalado.
 
 ## Organizar (uma vez por pasta)
-1. Abra o Cowork na sua pasta **COWORK-OS** (a que já usa, ou uma nova).
-2. No Finder, duplique a pasta (⌘D) — é o seu backup.
-3. No chat: `/cowork-setup` (no Codex: `$cowork-setup`). Ele conta o que encontrou, faz a entrevista (quem você é, áreas, voz, regras), mostra o **plano** do que vai para onde e **só move depois que você aprovar**. Nada é apagado: o que não tem lugar vai para `_legado/triagem/` para você decidir.
+1. Crie uma pasta **nova e vazia**, com o nome que quiser, e abra a sessão nela (Cowork, Claude Code ou Codex). O setup nunca organiza no lugar a pasta que você já usa: ela fica intacta, como backup.
+2. No chat: `/cowork-setup` (no Codex: `$cowork-setup`). Ele pergunta se você já trabalha com alguma pasta ou onde estão seus clientes, modelos e instruções. Se houver, ele **copia** de lá para a pasta nova e prova a cópia.
+3. Ele conta o que encontrou, faz a entrevista (quem você é, áreas, voz, regras), mostra o **plano** do que vai para onde e **só move depois que você aprovar**, sempre dentro da pasta nova. Nada é apagado: o que não tem lugar vai para `_legado/triagem/` para você decidir.
 4. Cole o bloco que ele gera em **Configurações → Preferências Pessoais** (Claude) ou em `~/.codex/AGENTS.md` (Codex).
 5. Feche e reabra a pasta. O painel de abertura passa a aparecer sozinho (no Codex, confie uma vez nos hooks do plugin: `/hooks`).
 
@@ -41,7 +41,7 @@ No Claude os comandos começam com `/`; no Codex, com `$` (`$zeus`, `$modelos`�
 | `/comecar` (ou reabrir a pasta) | painel: pendências, casos com próximo passo, estado da estrutura |
 | `/zeus contestação do caso X do cliente Y` | classifica, confere conflito de interesses, abre a pasta certa, faz o brief se precisar, produz a partir do seu modelo (com o plugin da área, se houver), passa pela Corte e pelo Thor e grava no STATE |
 | arrastar modelos para `knowledge/modelos/_novos/` · `/modelos` | organiza sozinho por área, nomes em minúsculas, índice por área |
-| `/jurisprudencia` | pesquisa (Jus IA), súmulas e temas embarcados, doutrina e legislação — sempre com nível de citação |
+| `/jurisprudencia` | pesquisa (Jus IA), súmulas e temas embarcados, legislação embarcada (Constituição, códigos e leis federais, por artigo), conferência das citações da peça, doutrina — sempre com nível de citação |
 | `/me-ajuda` | qualquer dúvida sobre a bancada |
 | `/novo-cliente "Nome"` · `/novo-projeto contencioso civel "Cliente" "Adversário nº"` | as únicas formas de criar pasta — sempre certas |
 | `/gandalf` | brief + FICHA antes de qualquer peça ou contrato |
@@ -61,7 +61,7 @@ Dois painéis laterais que leem a pasta organizada e mostram o caso da conversa:
 
 ## O que ele cria
 ```
-COWORK-OS/
+<sua pasta de trabalho>/
 ├── CLAUDE.md = AGENTS.md · TASKS.md   constituição (gerada; uma para o Claude, outra idêntica para o Codex) · pendências vivas
 ├── .codex/agents/                   zeus · gandalf · chefe · corte · thor para o Codex (no Claude eles vêm do plugin)
 ├── identidade/00–06                 suas regras, quem você é, voz, escrita, mapa, roteamento, memória

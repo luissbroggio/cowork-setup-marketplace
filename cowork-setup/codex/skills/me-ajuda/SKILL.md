@@ -1,12 +1,12 @@
 ---
 name: me-ajuda
-description: "Socorro para qualquer dúvida sobre a bancada COWORK-OS — mecânica (\"como abro um caso?\", \"onde ponho meu modelo?\"), plugin, erro, orientação (\"e agora?\"). Termina sempre com o próximo comando; demanda de cliente vai para $zeus. Use quando o advogado disser $me-ajuda, \"me ajuda\", \"como faço\", \"não sei\", \"não consigo\", \"deu erro\", \"não entendi\"."
+description: "Socorro para qualquer dúvida sobre a bancada do escritório — mecânica (\"como abro um caso?\", \"onde ponho meu modelo?\"), plugin, erro, orientação (\"e agora?\"). Termina sempre com o próximo comando; demanda de cliente vai para $zeus. Use quando o advogado disser $me-ajuda, \"me ajuda\", \"como faço\", \"não sei\", \"não consigo\", \"deu erro\", \"não entendi\"."
 metadata:
-  short-description: "Socorro para qualquer dúvida sobre a bancada COWORK-OS"
+  short-description: "Socorro para qualquer dúvida sobre a bancada do escritório"
 ---
 
-> **Codex.** Versão para o Codex da skill `me-ajuda` do plugin `cowork-setup` v1.1.11 — gerada do mesmo texto da versão do Claude (não editar).
-> - **`<plugin>`** = a pasta do plugin: `../../..` a partir da pasta deste SKILL.md (a que tem `scripts/`, `espec/` e `templates/`). Use o caminho absoluto dela nos comandos abaixo e rode-os **a partir da raiz da pasta COWORK-OS**.
+> **Codex.** Versão para o Codex da skill `me-ajuda` do plugin `cowork-setup` v1.1.12 — gerada do mesmo texto da versão do Claude (não editar).
+> - **`<plugin>`** = a pasta do plugin: `../../..` a partir da pasta deste SKILL.md (a que tem `scripts/`, `espec/` e `templates/`). Use o caminho absoluto dela nos comandos abaixo e rode-os **a partir da raiz da pasta de trabalho** (onde a sessão foi aberta).
 > - Comandos da bancada no Codex começam com `$` (`$zeus` · nome completo `$cowork-setup:zeus`); skill de outro plugin: `$<plugin>:<skill>`. Textos da bancada (CLAUDE.md = AGENTS.md, identidade/) escrevem `/x`: leia como `$x`.
 > - "Agente `X`" = o subagente `X` desta bancada (`.codex/agents/X.toml`). Ao chamá-lo, passe no pedido o caminho absoluto de `<plugin>` — ele não o recebe sozinho. Sem `.codex/agents/` na pasta (ou o setup avisou que não conseguiu gravá-la — o sandbox do Codex protege `.codex/`): rode `python3 "<plugin>/scripts/aplicar.py" --agentes-codex` **pedindo execução fora do sandbox** (o Codex mostra o pedido ao advogado; explique em uma linha que é só para gravar os 5 agentes da bancada) e depois abra uma sessão nova; a pasta precisa estar marcada como confiável no Codex para ele ler os agentes.
 

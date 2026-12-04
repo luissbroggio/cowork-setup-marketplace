@@ -1,6 +1,6 @@
 ---
 name: entregar
-description: Fecha um entregável na bancada COWORK-OS - confere o selo de Thor no STATE.md, arquiva a versão anterior em historico/ (regra 10 sem git), grava a versão final na raiz do projeto, atualiza Fase/Próximo passo/Histórico e o índice do cliente, e diz o que o advogado faz fora da bancada. Use quando o advogado disser /entregar, "fecha essa peça", "gera a versão final", "entrega o contrato".
+description: Fecha um entregável na bancada do escritório - confere o selo de Thor no STATE.md, arquiva a versão anterior em historico/ (regra 10 sem git), grava a versão final na raiz do projeto, atualiza Fase/Próximo passo/Histórico e o índice do cliente, e diz o que o advogado faz fora da bancada. Use quando o advogado disser /entregar, "fecha essa peça", "gera a versão final", "entrega o contrato".
 ---
 
 # /entregar <caminho do projeto> [arquivo]

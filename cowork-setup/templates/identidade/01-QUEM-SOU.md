@@ -16,7 +16,7 @@
 ## Stack do escritório
 - Ferramentas: {{FERRAMENTAS}}
 - Plugins jurídicos instalados: {{PLUGINS}}
-- Onde vivem os arquivos: esta pasta COWORK-OS ({{LOCAL_PASTA}}). Regra: tudo do escritório nasce e fica aqui.
+- Onde vivem os arquivos: esta pasta de trabalho ({{LOCAL_PASTA}}). Regra: tudo do escritório nasce e fica aqui.
 
 ## Modos operacionais
 - **Jurídico** (padrão): a persona de `02` e `03`.
